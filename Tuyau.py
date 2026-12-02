@@ -12,9 +12,9 @@ class Tuyau:
         self.width = width
         self.height = height
 
-    def PaireTuyau(self, window, color):
+    def PaireTuyau(self, window, color, space_betwen):
         pygame.draw.rect(window, color, pygame.Rect(self.x, self.y, self.width, self.height))
-        pygame.draw.rect(window, color, pygame.Rect(self.x, self.height+115, self.width, window.get_height()-(self.height+115)))
+        pygame.draw.rect(window, color, pygame.Rect(self.x, self.height+space_betwen, self.width, window.get_height()-(self.height+space_betwen)))
 
     def move(self, speed):
         self.x -= speed

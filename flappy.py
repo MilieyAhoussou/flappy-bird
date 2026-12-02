@@ -15,5 +15,12 @@ class flappy:
     def spawnflappy(self, window, color):
         pygame.draw.rect(window, color, pygame.Rect(self.x, self.y, self.width, self.height))
 
-    def fall(self, speed):
-        self.x -= speed
+    def fall(self, velocity_y,gravity,dt):
+        velocity_y += gravity * dt
+        self.y += velocity_y * dt
+        return velocity_y
+
+    def jump(self, velocity_y):
+        self.y -= 40
+        velocity_y = -200
+        return velocity_y 
