@@ -11,6 +11,7 @@ class flappy:
         self.y = y
         self.width = width
         self.height = height
+        self.hitbox = pygame.Rect(self.x, self.y, self.width, self.height)
 
     def spawnflappy(self, window, color):
         pygame.draw.rect(window, color, pygame.Rect(self.x, self.y, self.width, self.height))
@@ -18,9 +19,11 @@ class flappy:
     def fall(self, velocity_y,gravity,dt):
         velocity_y += gravity * dt
         self.y += velocity_y * dt
+        self.hitbox = pygame.Rect(self.x, self.y, self.width, self.height)
         return velocity_y
 
     def jump(self, velocity_y):
         self.y -= 40
         velocity_y = -200
+        self.hitbox = pygame.Rect(self.x, self.y, self.width, self.height)
         return velocity_y 
